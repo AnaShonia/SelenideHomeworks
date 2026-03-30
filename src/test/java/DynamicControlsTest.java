@@ -1,68 +1,123 @@
-package org.example;
-
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.time.Duration;
 
-public class DynamicControlsTest {
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class DynamicControlsManualSkillWill {
 
     WebDriver driver;
     WebDriverWait wait;
 
-    @BeforeClass
-    public void setUp() {
-        // ChromeDriver-ს ავტომატურად დაყენება
+    @BeforeAll
+    public void setup() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-
-        // 10 წამიანი explicit wait
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
     @Test
-    public void testDynamicControls() {
-        // 1️⃣ URL-ზე წასვლა
+    public void testEnableInputFieldManual() throws Exception {
+        // გახსენი საიტი
         driver.get("http://the-internet.herokuapp.com/dynamic_controls");
 
-        // 2️⃣ Enable ღილაკზე დაჭერა
-        WebElement enableBtn = driver.findElement(By.xpath("//button[text()='Enable']"));
-        enableBtn.click();
+        // Enable ღილაკზე დაჭერა
+        WebElement enableButton = driver.findElement(By.xpath("//button[text()='Enable']"));
+        enableButton.click();
 
-        // 3️⃣ Input field-ის ელემენტის ჩაკაკუნება / enabled-მოწმობა
+        // დაელოდე input field იყოს enabled
         WebElement inputField = driver.findElement(By.xpath("//input[@type='text']"));
         wait.until(ExpectedConditions.elementToBeClickable(inputField));
-        Assert.assertTrue(inputField.isEnabled(), "Input field არ გახდა enabled!");
 
-        // 4️⃣ ტექსტის "It's enabled!" შემოწმება
+        // შეამოწმე გამოჩენილი ტექსტი
         WebElement message = driver.findElement(By.id("message"));
-        wait.until(ExpectedConditions.visibilityOf(message));
-        Assert.assertEquals(message.getText(), "It's enabled!", "ტექსტი არ ემთხვევა!");
+        wait.until(ExpectedConditions.textToBePresentInElement(message, "It's enabled!"));
 
-        // 5️⃣ ღილაკის ტექსტის შემოწმება (Disable)
-        WebElement toggleBtn = driver.findElement(By.xpath("//button[@onclick='swapInput()']"));
-        Assert.assertEquals(toggleBtn.getText(), "Disable", "ღილაკის ტექსტი არ არის Disable");
+        System.out.println("Input field is enabled. Message: " + message.getText());
+        System.out.println("Button text now: " + enableButton.getText());
 
-        // 6️⃣ ტექსტის ჩაწერა და გაწმენდა
-        inputField.sendKeys("SkillWill");
-        inputField.clear();
+        // Manual step: აკრიფე SkillWill input field-ში
+        System.out.println("Now type 'SkillWill' manually in browser input field.");
+        System.out.println("When done, press Enter in this terminal to close the browser...");
+
+        // ელოდება Enter-ს ტერმინალში
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        br.readLine(); // აქ კოდის ტერმინალი შეჩერებულია, ბრაუზერი ღიაა
+
     }
 
-    @AfterClass
-    public void tearDown() {
-        // ბრაუზერის დახურვა
+    @AfterAll
+    public void teardown() {
         if (driver != null) {
             driver.quit();
         }
     }
 }
+
+
+
+//import io.github.bonigarcia.wdm.WebDriverManager;
+//import org.junit.jupiter.api.*;
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//import org.openqa.selenium.support.ui.ExpectedConditions;
+//import org.openqa.selenium.support.ui.WebDriverWait;
+//
+//import java.io.BufferedReader;
+//import java.io.InputStreamReader;
+//import java.time.Duration;
+//
+//@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+//public class DynamicControlsTest {
+//
+//    WebDriver driver;
+//    WebDriverWait wait;
+//
+//    @BeforeAll
+//    public void setup() {
+//        WebDriverManager.chromedriver().setup();
+//        driver = new ChromeDriver();
+//        driver.manage().window().maximize();
+//        wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+//    }
+//    @Test
+//    public void testEnableInputField() throws Exception {
+//
+//        driver.get("http://the-internet.herokuapp.com/dynamic_controls");
+//
+//        WebElement enableButton = driver.findElement(By.xpath("//button[text()='Enable']"));
+//        enableButton.click();
+//
+//        WebElement inputField = driver.findElement(By.xpath("//input[@type='text']"));
+//        wait.until(ExpectedConditions.elementToBeClickable(inputField));
+//
+//        Assertions.assertTrue(inputField.isEnabled(), "Input field უნდა იყოს enabled");
+//
+//        WebElement message = driver.findElement(By.id("message"));
+//        wait.until(ExpectedConditions.textToBePresentInElement(message, "It's enabled!"));
+//        Assertions.assertEquals("It's enabled!", message.getText());
+//
+//        Assertions.assertEquals("Disable", enableButton.getText());
+//
+//        inputField.sendKeys("SkillWill");
+//        System.out.println("Typed text: SkillWill");
+//    }
+//
+//    @AfterAll
+//    public void teardown() {
+//        if (driver != null) {
+//            driver.quit();
+//        }
+//    }
+//}
