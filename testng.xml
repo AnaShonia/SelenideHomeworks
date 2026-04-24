@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="All Tests">
+
+    <test name="Heroku Tests">
+        <classes>
+            <class name="tests.HerokuappTest"/>
+            <class name="tests.DynamicControlsTest"/>
+            <class name="tests.WebElementsTest"/>
+        </classes>
+    </test>
+
+</suite>
